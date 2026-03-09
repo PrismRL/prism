@@ -14,21 +14,19 @@ function Pen:mouseclicked(editor, level, x, y)
    self.locations:set(x, y, true)
 end
 
----@param dt number
----@param editor Editor
-function Pen:update(dt, editor)
+--- @param dt number
+--- @param editor Editor
+function Pen:update(dt, editor, x, y)
    if not self.locations then return end
 
-   local x, y = editor.display:getCellUnderMouse()
    if not editor.attachable:inBounds(x, y) then return end
 
    self.locations:set(x, y, true)
 end
 
----@param editor Editor
----@param display Display
-function Pen:draw(editor, display)
-   local x, y = editor.display:getCellUnderMouse()
+--- @param editor Editor
+--- @param display Display
+function Pen:draw(editor, display, x, y)
    local drawable = self:getDrawable(editor.placeable)
 
    self:drawCell(display, drawable, x, y)

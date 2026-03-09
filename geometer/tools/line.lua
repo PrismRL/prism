@@ -37,8 +37,7 @@ end
 
 --- @param dt number
 ---@param editor Editor
-function Line:update(dt, editor)
-   local x, y = editor.display:getCellUnderMouse()
+function Line:update(dt, editor, x, y)
    if not editor.attachable:inBounds(x, y) then return end
 
    self.to = prism.Vector2(x, y)

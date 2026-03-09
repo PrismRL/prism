@@ -9,7 +9,6 @@ local PenTool = geometer.require "tools.pen"
 ---@field display Display
 ---@field camera Camera
 ---@field active boolean
----@field editorRoot EditorRoot
 ---@field undoStack Modification[]
 ---@field redoStack Modification[]
 ---@field placeable Placeable|nil
@@ -21,33 +20,28 @@ local PenTool = geometer.require "tools.pen"
 ---@field keybindsEnabled boolean
 local Editor = prism.Object:extend("Geometer")
 
+--- @param display Display
 function Editor:__new(attachable, display, fileEnabled)
    self.attachable = attachable
    self.display = display
    self.active = false
    for _, v in pairs(prism.cells) do
-      self.placeable = v()
+      self.placeable = { entity = v(), factory = v }
       break
    end
    self.tool = PenTool()
    self.fillMode = true
-   self.selectorMode = "any"
    self.fileEnabled = true --fileEnabled or false
    self.keybindsEnabled = true
-   self.selectorModes = {
-      ["any"] = "actor",
-      ["actor"] = "tile",
-      ["tile"] = "any",
-   }
+
+   --- @module "host"
+   local host = geometer.require("host")(self)
+   --- @module "ennui.debug"
+   self.debugger = geometer.require "ennui.ennui.debug"
+   self.debugger:setTargetHost(host)
+   self.debugger:toggle()
+   self.host = host
 end
-
-local Inky = geometer.require "inky"
-local EditorRoot = geometer.require "elements.editorroot"
-
----@type Inky.Scene
-local scene
----@type Inky.Pointer
-local pointer
 
 local scaler = math.floor(math.min(love.graphics.getWidth() / 320, love.graphics.getHeight() / 200))
 local scale = prism.Vector2(scaler, scaler)
@@ -58,13 +52,6 @@ end
 
 function Editor:startEditing()
    self.active = true
-   scene = Inky.scene()
-   pointer = Inky.pointer(scene)
-   self.editorRoot = EditorRoot(scene)
-   self.editorRoot.props.display = self.display
-   self.editorRoot.props.attachable = self.attachable
-   self.editorRoot.props.scale = scale
-   self.editorRoot.props.editor = self
 
    self.undoStack = {}
    self.redoStack = {}
@@ -77,37 +64,23 @@ end
 ---@param attachable SpectrumAttachable
 function Editor:setAttachable(attachable)
    self.attachable = attachable
-   self.editorRoot.props.attachable = attachable
-   self.editorRoot.props.display = self.display
 end
 
 function Editor:update(dt)
-   local mx, my = love.mouse.getX(), love.mouse.getY()
-   pointer:setPosition(mx / scale.x, my / scale.y)
-
-   if self.editorRoot.props.quit then
-      self.active = false
-      self.editorRoot.props.quit = false
-   end
-
-   scene:raise("controls", pointer, controls)
    if controls.undo.pressed then
       self:undo()
    elseif controls.redo.pressed then
       self:redo()
    elseif controls.fill.pressed then
       self.fillMode = not self.fillMode
-      scene:raise("fillMode", self.fillMode)
    elseif controls.copy.pressed then
       if self.tool.copy then self.tool:copy(self.attachable) end
    elseif controls.paste.pressed then
       if self.tool.paste then self.tool:paste(self.attachable) end
    end
 
-   scene:raise("update", dt)
-   pointer:raise("update", dt)
-
-   self.tool:update(dt, self)
+   self.debugger.host:update(dt)
+   self.host:update(dt)
 end
 
 --- @param modification Modification
@@ -133,35 +106,33 @@ function Editor:redo()
 end
 
 function Editor:draw()
-   scene:beginFrame()
-
-   self.editorRoot:render(0, 0, love.graphics.getWidth(), love.graphics.getHeight())
-
-   scene:finishFrame()
+   self.host:draw()
+   self.debugger.host:draw()
+   self.debugger:drawOverlay()
 end
 
 function Editor:mousereleased(x, y, button)
-   if button == 1 then pointer:raise("release") end
-   if button == 2 then pointer:raise("releasedrag") end
+   if self.debugger.host:mousereleased(x, y, button, false) then return end
+   self.host:mousereleased(x, y, button, false)
 end
 
 function Editor:mousepressed(x, y, button)
-   if button == 1 then pointer:raise("press") end
+   if self.debugger.host:mousepressed(x, y, button, false) then return end
+   self.host:mousepressed(x, y, button, false)
 end
 
 function Editor:mousemoved(x, y, dx, dy, istouch)
+   if self.debugger.host:mousemoved(x, y, dx, dy, istouch) then return end
+   self.host:mousemoved(x, y, dx, dy, false)
    if love.mouse.isDown(2) then
-      pointer:setPosition(x, y)
-      pointer:raise("drag", dx, dy)
    end
 end
 
-function Editor:textinput(text)
-   pointer:raise("textinput", text)
-end
+function Editor:textinput(text) end
 
 function Editor:wheelmoved(dx, dy)
-   pointer:raise("scroll", dx, dy)
+   self.debugger.host:wheelmoved(dx, dy)
+   self.host:wheelmoved(dx, dy)
 end
 
 return Editor

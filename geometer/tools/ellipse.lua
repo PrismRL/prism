@@ -12,12 +12,10 @@ function Ellipse:mouseclicked(editor, attachable, x, y)
 end
 
 ---@param editor Editor
-function Ellipse:draw(editor, display)
+function Ellipse:draw(editor, display, cx, cy)
    if not self.center then return end
 
-   local mx, my = display:getCellUnderMouse()
-
-   local rx, ry = math.abs(self.center.x - mx), math.abs(self.center.y - my)
+   local rx, ry = math.abs(self.center.x - cx), math.abs(self.center.y - cy)
 
    local drawable = self:getDrawable(editor.placeable)
 

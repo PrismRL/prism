@@ -20,8 +20,7 @@ function RectTool:mouseclicked(editor, attachable, x, y)
    self.origin = prism.Vector2(x, y)
 end
 
-function RectTool:update(dt, editor)
-   local x, y = editor.display:getCellUnderMouse()
+function RectTool:update(dt, editor, x, y)
    if not editor.attachable:inBounds(x, y) then return end
 
    self.second = prism.Vector2(x, y)

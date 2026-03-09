@@ -68,8 +68,7 @@ function Erase:draw(editor, display)
    display:endCamera()
 end
 
-function Erase:update(dt, editor)
-   local x, y = editor.display:getCellUnderMouse()
+function Erase:update(dt, editor, x, y)
    if not editor.attachable:inBounds(x, y) then return end
 
    self.second = prism.Vector2(x, y)

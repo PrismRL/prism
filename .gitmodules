@@ -1,3 +1,6 @@
 [submodule "prism"]
 	path = prism
 	url = git@github.com:PrismRL/prism.git
+[submodule "geometer/ennui"]
+	path = geometer/ennui
+	url = https://github.com/josh-perry/ennui
