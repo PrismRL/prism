@@ -54,6 +54,14 @@ function EditorState:mousereleased(x, y, button)
    self.editor:mousereleased(x, y, button)
 end
 
+function EditorState:keypressed(key, scancode, isRepeat)
+   self.editor:keypressed(key, scancode, isRepeat)
+end
+
+function EditorState:keyreleased(key, scancode)
+   self.editor:keyreleased(key, scancode)
+end
+
 function EditorState:textinput(text)
    self.editor:textinput(text)
 end

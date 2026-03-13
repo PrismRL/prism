@@ -39,7 +39,7 @@ function Editor:__new(attachable, display, fileEnabled)
    --- @module "ennui.debug"
    self.debugger = geometer.require "ennui.ennui.debug"
    self.debugger:setTargetHost(host)
-   self.debugger:toggle()
+   -- self.debugger:toggle()
    self.host = host
 end
 
@@ -67,17 +67,17 @@ function Editor:setAttachable(attachable)
 end
 
 function Editor:update(dt)
-   if controls.undo.pressed then
-      self:undo()
-   elseif controls.redo.pressed then
-      self:redo()
-   elseif controls.fill.pressed then
-      self.fillMode = not self.fillMode
-   elseif controls.copy.pressed then
-      if self.tool.copy then self.tool:copy(self.attachable) end
-   elseif controls.paste.pressed then
-      if self.tool.paste then self.tool:paste(self.attachable) end
-   end
+   -- if controls.undo.pressed then
+   --    self:undo()
+   -- elseif controls.redo.pressed then
+   --    self:redo()
+   -- elseif controls.fill.pressed then
+   --    self.fillMode = not self.fillMode
+   -- elseif controls.copy.pressed then
+   --    if self.tool.copy then self.tool:copy(self.attachable) end
+   -- elseif controls.paste.pressed then
+   --    if self.tool.paste then self.tool:paste(self.attachable) end
+   -- end
 
    self.debugger.host:update(dt)
    self.host:update(dt)
@@ -128,7 +128,17 @@ function Editor:mousemoved(x, y, dx, dy, istouch)
    end
 end
 
-function Editor:textinput(text) end
+function Editor:textinput(text)
+   self.host:textinput(text)
+end
+
+function Editor:keypressed(key, scancode, isRepeat)
+   self.host:keypressed(key, scancode, isRepeat)
+end
+
+function Editor:keyreleased(key, scancode)
+   self.host:keyreleased(key, scancode)
+end
 
 function Editor:wheelmoved(dx, dy)
    self.debugger.host:wheelmoved(dx, dy)

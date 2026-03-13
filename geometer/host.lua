@@ -6,6 +6,8 @@ local StackPanel = ennui.Widgets.Stackpanel
 local HorizontalStackPanel = ennui.Widgets.Horizontalstackpanel
 local Text = ennui.Widgets.Text
 local RadioButton = ennui.Widgets.Radiobutton
+local Dropdown = ennui.Widgets.Dropdown
+local ComboBox = ennui.Widgets.Combobox
 local Image = ennui.Widgets.Image
 local Slider = ennui.Widgets.Slider
 local TreeView = ennui.Widgets.Treeview
@@ -15,6 +17,20 @@ local TreeViewNode = ennui.Widgets.Treeviewnode
 local Quad = geometer.require("widgets.quad")
 --- @module "geometer.widgets.canvas"
 local Canvas = geometer.require("widgets.canvas")
+
+--- @return Placeable[]
+local function initialElements()
+   local t = {}
+   for name, cellFactory in pairs(prism.cells) do
+      table.insert(t, { label = name, value = { entity = cellFactory(), factory = cellFactory } })
+   end
+
+   for name, actorFactory in pairs(prism.actors) do
+      table.insert(t, { label = name, value = { entity = actorFactory(), factory = actorFactory } })
+   end
+
+   return t
+end
 
 --- @param editor Editor
 return function(editor)
@@ -41,9 +57,6 @@ return function(editor)
    local editorPanel =
       StackPanel():setSpacing(8):setPadding(8):setSize(ennui.Size.fill(), ennui.Size.fill())
 
-   editorPanel:addChild(Text("Main Editor Area"):setColor(1, 1, 0.5))
-   editorPanel:addChild(Text("Drag windows to dock/undock"):setColor(0.7, 0.7, 0.7))
-
    editorWindow:setContent(editorPanel)
 
    local propertiesWindow = DockableWindow()
@@ -65,29 +78,20 @@ return function(editor)
    propertiesWindow:setContent(propertiesPanel)
 
    local hierarchyWindow = DockableWindow()
-      :setTitle("Hierarchy")
+      :setTitle("Entities")
       :setSize(ennui.Size.auto(), ennui.Size.auto())
       :setDockSpace(dockSpace)
 
-   local treeView = TreeView():setSize(ennui.Size.fill(), ennui.Size.auto()):setRowHeight(24)
+   local entities = ComboBox(initialElements())
+   entities:watch("selectedIndex", function(index)
+      local item = entities:getSelectedItem()
+      if item then editor.placeable = item.value end
+   end)
 
-   local root = TreeViewNode("Scene", "scene")
-   local camera = TreeViewNode("Main Camera", "camera")
-   local player = TreeViewNode("Player", "player")
-   local playerSprite = TreeViewNode("Sprite", "sprite")
-   local enemies = TreeViewNode("Enemies", "enemies")
-   local enemy1 = TreeViewNode("Enemy 1", "enemy1")
-   local enemy2 = TreeViewNode("Enemy 2", "enemy2")
+   local entitiesPanel = StackPanel():setPadding(4)
+   entitiesPanel:addChild(entities)
 
-   player:addChild(playerSprite)
-   enemies:addChild(enemy1)
-   enemies:addChild(enemy2)
-   root:addChild(camera)
-   root:addChild(player)
-   root:addChild(enemies)
-   treeView:addChild(root)
-
-   hierarchyWindow:setContent(treeView)
+   hierarchyWindow:setContent(entitiesPanel)
 
    local consoleWindow = DockableWindow()
       :setTitle("Console")
@@ -121,6 +125,7 @@ return function(editor)
 
    dockTree.rightChild.rightChild:addWidget(consoleWindow, false)
    consoleWindow.props.isDocked = true
+   dockTree.rightChild.rightChild:setActiveTab(1)
 
    dockTree.leftChild:addWidget(hierarchyWindow, false)
    hierarchyWindow.props.isDocked = true
