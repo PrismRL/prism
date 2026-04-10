@@ -14,7 +14,8 @@
     ],
     "Lua.workspace.library": [
         "lib",
-        "definitions"
+        "definitions",
+	"geometer/ennui"
     ],
     "completion.autoRequire": false,
     "type.weakUnionCheck": true

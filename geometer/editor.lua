@@ -1,5 +1,8 @@
+--- @module "geometer.ennui"
+local ennui = geometer.require "ennui"
 --- @type Controls
 local controls = geometer.require "controls"
+--- @module "geometer.tools.pen"
 local PenTool = geometer.require "tools.pen"
 
 ---@alias Placeable { entity: Entity, factory: fun(): Entity }
@@ -12,9 +15,6 @@ local PenTool = geometer.require "tools.pen"
 ---@field undoStack Modification[]
 ---@field redoStack Modification[]
 ---@field placeable Placeable|nil
----@field tool Tool
----@field selectorMode string
----@field selectorModes table<string, string>
 ---@field filepath string|nil
 ---@field fileEnabled boolean
 ---@field keybindsEnabled boolean
@@ -24,13 +24,14 @@ local Editor = prism.Object:extend("Geometer")
 function Editor:__new(attachable, display, fileEnabled)
    self.attachable = attachable
    self.display = display
+   local _, cell = next(prism.cells)
+   local placeable = { entity = cell(), factory = cell }
+   self.state = ennui.State({
+      placeable = placeable,
+      fillMode = true,
+      tool = PenTool(),
+   })
    self.active = false
-   for _, v in pairs(prism.cells) do
-      self.placeable = { entity = v(), factory = v }
-      break
-   end
-   self.tool = PenTool()
-   self.fillMode = true
    self.fileEnabled = true --fileEnabled or false
    self.keybindsEnabled = true
 
@@ -56,9 +57,18 @@ function Editor:startEditing()
    self.undoStack = {}
    self.redoStack = {}
 
-   self.tool = getmetatable(self.tool)()
+   print(getmetatable(self:getTool()).className)
+   self.state.props.tool = getmetatable(self:getTool())()
 
    self.attachable.debug = false
+end
+
+function Editor:getPlaceable()
+   return self.state.props.placeable
+end
+
+function Editor:getTool()
+   return self.state.props.tool
 end
 
 ---@param attachable SpectrumAttachable

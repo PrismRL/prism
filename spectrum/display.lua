@@ -631,6 +631,12 @@ function Display:getCellUnderMouse(mx, my)
    return gx, gy
 end
 
+function Display:getScreenCoordinatesForCell(x, y)
+   local sx, sy = x + self.camera.x - 1, y + self.camera.y - 1
+   sx, sy = sx * self.cellSize.x, sy * self.cellSize.y
+   return sx, sy
+end
+
 --- Sets the camera's position. This position acts as an offset for drawing
 --- elements from the level or other world-space coordinates onto the display.
 --- @param x integer The X coordinate for the camera.

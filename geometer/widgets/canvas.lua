@@ -1,8 +1,13 @@
 --- @module "ennui"
 local ennui = geometer.require "ennui"
 
+--- @class CanvasProps
+--- @field editor Editor
+--- @field scale Vector2
+
 ---@class CanvasWidget : Widget
 ---@field __isDragging boolean
+---@field props CanvasProps
 ---@overload fun(editor: Editor): CanvasWidget
 local Canvas = {}
 Canvas.__index = Canvas
@@ -58,11 +63,41 @@ function Canvas.new(editor)
 end
 
 function Canvas:onMouseWheel(event)
+   if event.dy == 0 then return end
    --- @cast event MouseEvent
+
    local scale = self.props.scale
+   local oldScale = { x = scale.x, y = scale.y }
+
    scale.x = math.max(scale.x + event.dy, 1)
    scale.y = math.max(scale.y + event.dy, 1)
+
+   -- Get the tile under the mouse BEFORE scaling
+   local tileX, tileY = self:getCellUnderMouse()
+
+   -- Adjust camera to keep that tile centered under the cursor
+   local display = self.props.editor.display
+
+   -- Calculate the translation offset needed due to scale change
+   -- For each tile coordinate, multiply by the scale difference
+   local scaleDiffX = (scale.x - oldScale.x) * tileX
+   local scaleDiffY = (scale.y - oldScale.y) * tileY
+
+   display:moveCamera(scaleDiffX, scaleDiffY)
 end
+
+-- function Canvas:onMouseWheel(event)
+--    if event.dy == 0 then return end
+--    --- @cast event MouseEvent
+--
+--    local scale = self.props.scale
+--    scale.x = math.max(scale.x + event.dy, 1)
+--    scale.y = math.max(scale.y + event.dy, 1)
+--
+--    local x, y = self:getCellUnderMouse()
+--    local display = self.props.editor.display
+--    display:moveCamera()
+-- end
 
 function Canvas:getCellUnderMouse()
    local renderX = self.x + self.padding.left

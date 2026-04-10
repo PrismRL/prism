@@ -60,7 +60,7 @@ return function(editor)
    editorWindow:setContent(editorPanel)
 
    local propertiesWindow = DockableWindow()
-      :setTitle("Properties")
+      :setTitle("Inspector")
       :setSize(ennui.Size.auto(), ennui.Size.auto())
       :setDockSpace(dockSpace)
 
@@ -78,7 +78,7 @@ return function(editor)
    propertiesWindow:setContent(propertiesPanel)
 
    local hierarchyWindow = DockableWindow()
-      :setTitle("Entities")
+      :setTitle("Entity Picker")
       :setSize(ennui.Size.auto(), ennui.Size.auto())
       :setDockSpace(dockSpace)
 
@@ -116,9 +116,6 @@ return function(editor)
 
    dockTree:split("horizontal", 0.20)
 
-   dockTree.rightChild:addWidget(propertiesWindow, false)
-   propertiesWindow.props.isDocked = true
-
    dockTree.rightChild:split("vertical", 0.70)
    dockTree.rightChild.leftChild:addWidget(levelWindow, false)
    levelWindow.props.isDocked = true
@@ -128,6 +125,9 @@ return function(editor)
    dockTree.rightChild.rightChild:setActiveTab(1)
 
    dockTree.leftChild:addWidget(hierarchyWindow, false)
+   dockTree.leftChild:split("vertical", 0.50, true)
+   dockTree.leftChild.rightChild:addWidget(propertiesWindow, false)
+   propertiesWindow.props.isDocked = true
    hierarchyWindow.props.isDocked = true
 
    dockSpace:addChild(editorWindow)
