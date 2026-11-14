@@ -57,9 +57,6 @@ function Editor:startEditing()
    self.undoStack = {}
    self.redoStack = {}
 
-   print(getmetatable(self:getTool()).className)
-   self.state.props.tool = getmetatable(self:getTool())()
-
    self.attachable.debug = false
 end
 

@@ -30,7 +30,7 @@ function Canvas.new(editor)
    self:on("mouseReleased", function(_, event)
       --- @cast event MouseEvent
       if event.button == 1 then
-         editor.tool:mousereleased(editor, editor.attachable, self:getCellUnderMouse())
+         editor:getTool():mousereleased(editor, editor.attachable, self:getCellUnderMouse())
       elseif event.button == 2 then
          self.__isDragging = false
       end
@@ -39,7 +39,7 @@ function Canvas.new(editor)
    self:on("mousePressed", function(_, event)
       --- @cast event MouseEvent
       if event.button == 1 then
-         editor.tool:mouseclicked(editor, editor.attachable, self:getCellUnderMouse())
+         editor:getTool():mouseclicked(editor, editor.attachable, self:getCellUnderMouse())
       elseif event.button == 2 then
          tdx, tdy = 0, 0
          self.__isDragging = true
@@ -112,7 +112,7 @@ function Canvas:getCellUnderMouse()
 end
 
 function Canvas:update(dt)
-   self.props.editor.tool:update(dt, self.props.editor, self:getCellUnderMouse())
+   self.props.editor:getTool():update(dt, self.props.editor, self:getCellUnderMouse())
 end
 
 function Canvas:render()
@@ -120,7 +120,7 @@ function Canvas:render()
    local display = self.props.editor.display
 
    --- @type Tool
-   local tool = self.props.editor.tool
+   local tool = self.props.editor:getTool()
 
    local renderX = self.x + self.padding.left
    local renderY = self.y + self.padding.top

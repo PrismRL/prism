@@ -27,7 +27,7 @@ end
 --- @param editor Editor
 --- @param display Display
 function Pen:draw(editor, display, x, y)
-   local drawable = self:getDrawable(editor.placeable)
+   local drawable = self:getDrawable(editor:getPlaceable())
 
    self:drawCell(display, drawable, x, y)
 
@@ -41,7 +41,7 @@ end
 function Pen:mousereleased(editor, level, x, y)
    if not self.locations then return end
 
-   local modification = PenModification(editor.placeable, self.locations)
+   local modification = PenModification(editor:getPlaceable(), self.locations)
    editor:execute(modification)
 
    self.locations = nil

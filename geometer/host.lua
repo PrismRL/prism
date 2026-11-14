@@ -155,7 +155,7 @@ return function(editor)
    for _, watcher in ipairs(tools) do
       watcher:watch("selected", function(e)
          for _, radio in ipairs(tools) do
-            if radio:isSelected() then editor.tool = radio:getValue()() end
+            if radio:isSelected() then editor.state.props.tool = radio:getValue()() end
          end
       end)
    end
