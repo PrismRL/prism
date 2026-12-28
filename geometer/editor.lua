@@ -29,8 +29,10 @@ function Editor:__new(attachable, display, fileEnabled)
    self.state = ennui.State({
       placeable = placeable,
       fillMode = true,
+      -- This doesn't play nicely with ennui's state management
       tool = PenTool(),
    })
+   self.tool = PenTool()
    self.active = false
    self.fileEnabled = true --fileEnabled or false
    self.keybindsEnabled = true
@@ -65,7 +67,8 @@ function Editor:getPlaceable()
 end
 
 function Editor:getTool()
-   return self.state.props.tool
+   -- This doesn't play nicely with ennui's state management
+   return self.tool
 end
 
 ---@param attachable SpectrumAttachable

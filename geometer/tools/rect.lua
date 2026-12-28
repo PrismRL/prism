@@ -35,10 +35,10 @@ function RectTool:mousereleased(editor, attachable, x, y)
    if not lx then return end
 
    local modification = RectModification(
-      editor.placeable,
+      editor:getPlaceable(),
       prism.Vector2(lx, ly),
       prism.Vector2(rx, ry),
-      editor.fillMode
+      editor:getTool()
    )
    editor:execute(modification)
 

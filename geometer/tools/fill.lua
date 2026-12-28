@@ -16,7 +16,7 @@ function Fill:mouseclicked(editor, attachable, cellx, celly)
 
    self.locations = prism.SparseGrid()
    self:bucket(attachable, cellx, celly)
-   editor:execute(PenModification(editor.placeable, self.locations))
+   editor:execute(PenModification(editor:getPlaceable(), self.locations))
 end
 
 --- @param attachable SpectrumAttachable

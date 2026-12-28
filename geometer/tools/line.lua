@@ -29,7 +29,7 @@ function Line:mousereleased(editor)
    local fx, fy = self.origin.x, self.origin.y
    local x, y = self.to.x, self.to.y
    local modification =
-      LineModification(editor.placeable, prism.Vector2(fx, fy), prism.Vector2(x, y))
+      LineModification(editor:getPlaceable(), prism.Vector2(fx, fy), prism.Vector2(x, y))
    editor:execute(modification)
 
    self.origin = nil
@@ -48,7 +48,7 @@ function Line:draw(editor, display)
    if not self.origin or not self.to then return end
 
    local path = prism.bresenham(self.origin.x, self.origin.y, self.to.x, self.to.y)
-   local drawable = self:getDrawable(editor.placeable)
+   local drawable = self:getDrawable(editor:getPlaceable())
    for _, point in ipairs(path:getPath()) do
       self:drawCell(display, drawable, point.x, point.y)
    end

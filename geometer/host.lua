@@ -85,7 +85,7 @@ return function(editor)
    local entities = ComboBox(initialElements())
    entities:watch("selectedIndex", function(index)
       local item = entities:getSelectedItem()
-      if item then editor.placeable = item.value end
+      if item then editor.state.props.placeable = item.value end
    end)
 
    local entitiesPanel = StackPanel():setPadding(4)
@@ -155,7 +155,7 @@ return function(editor)
    for _, watcher in ipairs(tools) do
       watcher:watch("selected", function(e)
          for _, radio in ipairs(tools) do
-            if radio:isSelected() then editor.state.props.tool = radio:getValue()() end
+            if radio:isSelected() then editor.tool = radio:getValue()() end
          end
       end)
    end

@@ -17,7 +17,7 @@ function Ellipse:draw(editor, display, cx, cy)
 
    local rx, ry = math.abs(self.center.x - cx), math.abs(self.center.y - cy)
 
-   local drawable = self:getDrawable(editor.placeable)
+   local drawable = self:getDrawable(editor:getPlaceable())
 
    prism.ellipse(editor.fillMode and "fill" or "line", self.center, rx, ry, function(x, y)
       if self.editor.attachable:inBounds(x, y) then self:drawCell(display, drawable, x, y) end
@@ -28,7 +28,7 @@ function Ellipse:mousereleased(editor, level, x, y)
    if not self.center then return end
 
    local rx, ry = math.abs(self.center.x - x), math.abs(self.center.y - y)
-   editor:execute(EllipseModification(editor.placeable, self.center, rx, ry))
+   editor:execute(EllipseModification(editor:getPlaceable(), self.center, rx, ry))
    self.center = nil
 end
 
