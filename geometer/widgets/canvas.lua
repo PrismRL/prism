@@ -129,7 +129,11 @@ function Canvas:render()
    love.graphics.setScissor(renderX, renderY, self.width, self.height)
    love.graphics.translate(renderX, renderY)
    display:clear()
-   display:putLevel(self.props.editor.attachable)
+   if self.props.editor:areActorsHidden() then
+      display:putCells(self.props.editor.attachable)
+   else
+      display:putLevel(self.props.editor.attachable)
+   end
    tool:draw(self.props.editor, display, self:getCellUnderMouse())
    love.graphics.scale(self.props.scale:decompose())
    display:draw()

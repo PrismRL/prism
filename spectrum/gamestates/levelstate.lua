@@ -52,7 +52,7 @@ function LevelState:update(dt)
    if self.decision then self:updateDecision(dt, self.decision.actor, self.decision) end
 
    local primary, secondary = self:getSenses()
-   self.display:update(self.level, dt, table.unpack(primary), table.unpack(secondary))
+   self.display:update(self.level, dt, unpack(primary), unpack(secondary))
 
    if spectrum.Input.key["`"].pressed and self.editor then self.manager:push(self.editor) end
 end

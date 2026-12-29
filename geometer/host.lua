@@ -6,6 +6,7 @@ local StackPanel = ennui.Widgets.Stackpanel
 local HorizontalStackPanel = ennui.Widgets.Horizontalstackpanel
 local Text = ennui.Widgets.Text
 local RadioButton = ennui.Widgets.Radiobutton
+local Checkbox = ennui.Widgets.Checkbox
 local Dropdown = ennui.Widgets.Dropdown
 local ComboBox = ennui.Widgets.Combobox
 local Image = ennui.Widgets.Image
@@ -67,13 +68,11 @@ return function(editor)
    local propertiesPanel =
       StackPanel():setSpacing(8):setPadding(8):setSize(ennui.Size.fill(), ennui.Size.auto())
 
-   propertiesPanel:addChild(Text("Transform"):setColor(1, 1, 0.5))
-   propertiesPanel:addChild(Text("Position X:"):setColor(0.8, 0.8, 0.8))
-   propertiesPanel:addChild(Slider(0, 100, 50))
-   propertiesPanel:addChild(Text("Position Y:"):setColor(0.8, 0.8, 0.8))
-   propertiesPanel:addChild(Slider(0, 100, 50))
-   propertiesPanel:addChild(Text("Rotation:"):setColor(0.8, 0.8, 0.8))
-   propertiesPanel:addChild(Slider(0, 360, 0))
+   local actorToggle = Checkbox("Hide actors"):setChecked(false)
+   propertiesPanel:addChild(actorToggle)
+   actorToggle:watch("checked", function(checked)
+      editor.state.props.actorsHidden = checked
+   end)
 
    propertiesWindow:setContent(propertiesPanel)
 

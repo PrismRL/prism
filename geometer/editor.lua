@@ -29,6 +29,7 @@ function Editor:__new(attachable, display, fileEnabled)
    self.state = ennui.State({
       placeable = placeable,
       fillMode = true,
+      actorsHidden = false,
       -- This doesn't play nicely with ennui's state management
       tool = PenTool(),
    })
@@ -69,6 +70,10 @@ end
 function Editor:getTool()
    -- This doesn't play nicely with ennui's state management
    return self.tool
+end
+
+function Editor:areActorsHidden()
+   return self.state.props.actorsHidden
 end
 
 ---@param attachable SpectrumAttachable

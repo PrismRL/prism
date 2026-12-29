@@ -138,10 +138,7 @@ function Display:draw()
    love.graphics.setColor(1, 1, 1, 1)
 end
 
---- Puts the drawable components of a level (cells and actors) onto the display.
---- This function uses the current camera position to determine what part of the level to draw.
---- @param attachable SpectrumAttachable An object representing the level, capable of providing cell and actor information.
-function Display:putLevel(attachable)
+function Display:putCells(attachable)
    local camX, camY = self.camera:decompose()
 
    for x = 1, self.width do
@@ -153,6 +150,15 @@ function Display:putLevel(attachable)
          end
       end
    end
+end
+
+--- Puts the drawable components of a level (cells and actors) onto the display.
+--- This function uses the current camera position to determine what part of the level to draw.
+--- @param attachable SpectrumAttachable An object representing the level, capable of providing cell and actor information.
+function Display:putLevel(attachable)
+   local camX, camY = self.camera:decompose()
+
+   self:putCells(attachable)
 
    for actor, position, drawable in
       attachable:query(prism.components.Position, prism.components.Drawable):iter()
