@@ -40,6 +40,12 @@ function LevelBuilder:addActor(actor, x, y)
    return self
 end
 
+--- @param actor Actor
+--- @param position Vector2
+function LevelBuilder:moveActor(actor, position)
+   actor:give(prism.components.Position(prism.Vector2(x, y)))
+end
+
 --- Removes an actor from the map.
 --- @param actor table The actor to remove.
 --- @return LevelBuilder self for chaining.

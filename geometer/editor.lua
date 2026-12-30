@@ -26,7 +26,9 @@ function Editor:__new(attachable, display, fileEnabled)
    self.display = display
    local _, cell = next(prism.cells)
    local placeable = { entity = cell(), factory = cell }
+   self.placeable = placeable
    self.state = ennui.State({
+      -- This doesn't play nicely with ennui's state management
       placeable = placeable,
       fillMode = true,
       actorsHidden = false,
@@ -64,7 +66,7 @@ function Editor:startEditing()
 end
 
 function Editor:getPlaceable()
-   return self.state.props.placeable
+   return self.placeable
 end
 
 function Editor:getTool()
@@ -76,18 +78,23 @@ function Editor:areActorsHidden()
    return self.state.props.actorsHidden
 end
 
+function Editor:getFillMode()
+   return self.state.props.fillMode
+end
+
 ---@param attachable SpectrumAttachable
 function Editor:setAttachable(attachable)
    self.attachable = attachable
 end
 
 function Editor:update(dt)
-   -- if controls.undo.pressed then
-   --    self:undo()
-   -- elseif controls.redo.pressed then
-   --    self:redo()
-   -- elseif controls.fill.pressed then
-   --    self.fillMode = not self.fillMode
+   if controls.undo.pressed then
+      self:undo()
+   elseif controls.redo.pressed then
+      self:redo()
+   elseif controls.fill.pressed then
+      self.state.props.fillMode = not self.state.props.fillMode
+   end
    -- elseif controls.copy.pressed then
    --    if self.tool.copy then self.tool:copy(self.attachable) end
    -- elseif controls.paste.pressed then

@@ -68,10 +68,16 @@ return function(editor)
    local propertiesPanel =
       StackPanel():setSpacing(8):setPadding(8):setSize(ennui.Size.fill(), ennui.Size.auto())
 
-   local actorToggle = Checkbox("Hide actors"):setChecked(false)
+   local actorToggle = Checkbox("Hide actors"):setChecked(editor.state.props.actorsHidden)
    propertiesPanel:addChild(actorToggle)
    actorToggle:watch("checked", function(checked)
       editor.state.props.actorsHidden = checked
+   end)
+
+   local fillToggle = Checkbox("Fill"):setChecked(editor.state.props.fillMode)
+   propertiesPanel:addChild(fillToggle)
+   fillToggle:watch("checked", function(checked)
+      editor.state.props.fillMode = checked
    end)
 
    propertiesWindow:setContent(propertiesPanel)
@@ -84,7 +90,7 @@ return function(editor)
    local entities = ComboBox(initialElements())
    entities:watch("selectedIndex", function(index)
       local item = entities:getSelectedItem()
-      if item then editor.state.props.placeable = item.value end
+      if item then editor.placeable = item.value end
    end)
 
    local entitiesPanel = StackPanel():setPadding(4)
@@ -143,6 +149,7 @@ return function(editor)
       RadioButton("Line", "tool", geometer.require "tools.line"):setMargin(0, 4),
       RadioButton("Fill", "tool", geometer.require "tools.fill"):setMargin(0, 4),
       RadioButton("Select", "tool", geometer.require "tools.select"):setMargin(0, 4),
+      RadioButton("Grab", "tool", geometer.require "tools.grab"):setMargin(0, 4),
    }
 
    local toolPanel = HorizontalStackPanel()

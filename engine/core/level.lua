@@ -178,9 +178,7 @@ end
 function Level:addActor(actor, x, y)
    assert(not actor.level, "Actor is already in a level!")
 
-   if x and y then
-      actor:give(prism.components.Position(prism.Vector2(x, y)))
-   end
+   if x and y then actor:give(prism.components.Position(prism.Vector2(x, y))) end
 
    prism.logger.debug("Actor", actor:getName(), "was added to level")
    actor.level = self
@@ -232,6 +230,7 @@ function Level:_updateSparseMap(actor)
    self.actorStorage:removeSparseMapEntries(actor)
    self.actorStorage:insertSparseMapEntries(actor)
 end
+
 --- Moves an actor to the given position. This function doesn't do any checking
 --- for overlaps or collisions.
 --- @param actor Actor The actor to move.

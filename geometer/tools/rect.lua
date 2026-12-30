@@ -38,7 +38,7 @@ function RectTool:mousereleased(editor, attachable, x, y)
       editor:getPlaceable(),
       prism.Vector2(lx, ly),
       prism.Vector2(rx, ry),
-      editor:getTool()
+      editor:getFillMode()
    )
    editor:execute(modification)
 
@@ -69,7 +69,7 @@ function RectTool:draw(editor, display)
    if not (lx and ly and rx and ry) then return end
 
    local drawable = self:getDrawable(editor.placeable)
-   if editor.fillMode then
+   if editor:getFillMode() then
       for x = lx, rx do
          for y = ly, ry do
             self:drawCell(display, drawable, x, y)

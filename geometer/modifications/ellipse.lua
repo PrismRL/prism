@@ -1,7 +1,5 @@
 --- @class EllipseModification : Modification
 --- @field placeable Placeable
---- @field placed Placeable[]|nil
---- @field replaced SparseGrid
 --- @field topleft Vector2
 --- @field bottomright Vector2
 local EllipseModification = geometer.Modification:extend "EllipseModification"
@@ -18,14 +16,20 @@ end
 function EllipseModification:execute(attachable, editor)
    local cellSet = prism.SparseGrid()
 
-   prism.ellipse(editor.fillMode and "fill" or "line", self.center, self.rx, self.ry, function(x, y)
-      if not attachable:inBounds(x, y) then return end
+   prism.ellipse(
+      editor:getFillMode() and "fill" or "line",
+      self.center,
+      self.rx,
+      self.ry,
+      function(x, y)
+         if not attachable:inBounds(x, y) then return end
 
-      if cellSet:get(x, y) then return end
+         if cellSet:get(x, y) then return end
 
-      cellSet:set(x, y, true)
-      self:place(attachable, x, y, self.placeable)
-   end)
+         cellSet:set(x, y, true)
+         self:place(attachable, x, y, self.placeable)
+      end
+   )
 end
 
 return EllipseModification

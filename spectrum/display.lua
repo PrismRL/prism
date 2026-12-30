@@ -3,6 +3,7 @@
 --- @field setCell fun(self, x:integer, y:integer, cell: Cell|nil)
 --- @field addActor fun(self, actor: Actor)
 --- @field removeActor fun(self, actor: Actor)
+--- @field moveActor fun(self, actor: Actor, position: Vector2)
 --- @field inBounds fun(self, x: integer, y:integer)
 --- @field getSize fun(): Vector2
 --- @field eachCell fun(self): fun(): integer, integer, Cell

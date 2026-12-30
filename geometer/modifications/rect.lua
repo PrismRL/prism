@@ -1,7 +1,5 @@
 --- @class RectModification : Modification
 --- @field placeable Placeable
---- @field placed Placeable[]|nil
---- @field replaced SparseGrid
 --- @field topLeft Vector2
 --- @field bottomRight Vector2
 local RectModification = geometer.Modification:extend "RectModification"
@@ -9,19 +7,18 @@ local RectModification = geometer.Modification:extend "RectModification"
 ---@param placeable Placeable
 ---@param topLeft Vector2
 ---@param bottomRight Vector2
-function RectModification:__new(placeable, topLeft, bottomRight, fillMode)
+function RectModification:__new(placeable, topLeft, bottomRight)
    self.placeable = placeable
    self.topLeft = topLeft
    self.bottomRight = bottomRight
-   self.fillMode = fillMode
 end
 
 --- @param attachable SpectrumAttachable
-function RectModification:execute(attachable)
+function RectModification:execute(attachable, editor)
    local i, j = self.topLeft.x, self.topLeft.y
    local k, l = self.bottomRight.x, self.bottomRight.y
 
-   if self.fillMode then
+   if editor:getFillMode() then
       -- Fill the rectangle
       for x = i, k do
          for y = j, l do

@@ -19,7 +19,7 @@ function Ellipse:draw(editor, display, cx, cy)
 
    local drawable = self:getDrawable(editor:getPlaceable())
 
-   prism.ellipse(editor.fillMode and "fill" or "line", self.center, rx, ry, function(x, y)
+   prism.ellipse(editor:getFillMode() and "fill" or "line", self.center, rx, ry, function(x, y)
       if self.editor.attachable:inBounds(x, y) then self:drawCell(display, drawable, x, y) end
    end)
 end
