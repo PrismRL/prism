@@ -167,4 +167,8 @@ function Editor:wheelmoved(dx, dy)
    self.host:wheelmoved(dx, dy)
 end
 
+function Editor:resize(w, h)
+   self.host:setSize(w, h)
+end
+
 return Editor

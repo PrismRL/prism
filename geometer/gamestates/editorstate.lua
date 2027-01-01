@@ -66,6 +66,10 @@ function EditorState:textinput(text)
    self.editor:textinput(text)
 end
 
+function EditorState:resize(w, h)
+   self.editor:resize(w, h)
+end
+
 function EditorState:unload()
    love.keyboard.setKeyRepeat(self.keyRepeat)
    love.keyboard.setTextInput(self.textInput)
